@@ -65,7 +65,9 @@ function signupView(){
     sb.auth.signUp({email:em,password:pw,options:{data:{username:un,phone:phv},emailRedirectTo:location.origin+'/login.html'}}).then(function(r){
       btn.disabled=false;
       if(r.error){FG.msg(msg,'err',FG.errText(r.error));return;}
-      FG.msg(msg,'ok','اتبعتلك رسالة على الإيميل. اضغط اللينك اللي فيها عشان تفعّل الحساب وبعدها سجّل دخول.');
+      if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){FG.msg(msg,'err','الحساب ده مسجل قبل كده بنفس الإيميل. سجّل دخول بدل ما تعمل حساب جديد.');return;}
+      if(r.data&&r.data.session){FG.msg(msg,'ok','تم إنشاء الحساب.');FG.loadMe().then(function(){location.href='login.html';});return;}
+      FG.msg(msg,'ok','تم إنشاء الحساب. سجّل دخول.');
     });
   }});
   card.appendChild(btn);card.appendChild(msg);

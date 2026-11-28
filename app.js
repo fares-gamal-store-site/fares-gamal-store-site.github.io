@@ -98,7 +98,7 @@
     if (/row-level security|permission denied|forbidden/i.test(m)) return 'مش مسموحلك بالعملية دي (أو حسابك محظور).';
     if (/Invalid login/i.test(m)) return 'الإيميل أو كلمة السر غلط.';
     if (/Email not confirmed/i.test(m)) return 'لازم تأكد الإيميل الأول. شوف الرسالة اللي وصلتلك.';
-    if (/already registered|already been registered/i.test(m)) return 'الإيميل ده مسجل قبل كده.';
+    if (/already registered|already been registered/i.test(m)) return 'الحساب ده مسجل قبل كده بنفس الإيميل. سجّل دخول بدل ما تعمل حساب جديد.';
     if (/duplicate key|unique/i.test(m)) return 'الاسم أو البيانات دي مستخدمة قبل كده.';
     if (/violates check/i.test(m)) return 'في بيانات مش مطابقة للشروط. راجع الحقول.';
     if (/rate limit|too many/i.test(m)) return 'محاولات كتير. استنى شوية وجرب تاني.';
